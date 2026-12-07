@@ -257,7 +257,7 @@
     function schedule() {
       if (scheduled) return;
       scheduled = true;
-      setTimeout(update, 150);
+      setTimeout(update, 300);
     }
 
     window.addEventListener('message', function (e) {
@@ -315,7 +315,15 @@
     });
 
     function observe() {
-      new MutationObserver(schedule).observe(document.documentElement, {
+      // The app's own panels and icons change all the time; only the site's count.
+      var OURS = '.sr-bars, .sr-heart, .sr-np, .sr-fav-root, .sr-note, .sr-tip, .sr-sheet, .sr-backdrop';
+      function ours(n) {
+        var e = n && n.nodeType === 1 ? n : n && n.parentElement;
+        return !!(e && e.closest && e.closest(OURS));
+      }
+      new MutationObserver(function (list) {
+        for (var i = 0; i < list.length; i++) if (!ours(list[i].target)) return schedule();
+      }).observe(document.documentElement, {
         subtree: true,
         childList: true,
         characterData: true,
@@ -327,7 +335,7 @@
     else document.addEventListener('DOMContentLoaded', observe);
 
     // Timer fallback in case the page updates without DOM mutations.
-    setInterval(schedule, 1000);
+    setInterval(function () { if (!document.hidden) schedule(); }, 2000);
 
     function toPlayer(msg) {
       msg.type = MSG + '-control';

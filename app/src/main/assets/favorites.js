@@ -85,7 +85,7 @@
     clearTimeout(nudgeTimer);
     nudgeTimer = setTimeout(nudgeEndMarker, 150);
   }, { passive: true });
-  setInterval(function () { if (!document.hidden) nudgeEndMarker(); }, 700);
+  setInterval(function () { if (!document.hidden) nudgeEndMarker(); }, 2000);
 
   // Site styles, read from radio.soulection.com (computed values on an iPhone-sized page),
   // with the text greys raised so all text reads at 4.5:1 or better on the dark
@@ -311,11 +311,7 @@
     '.sr-row-flash{animation:sr-flash 1.8s ease}',
     '@keyframes sr-flash{0%,60%{background:rgba(255,255,255,.16)}100%{background:transparent}}',
     '.sr-bars{display:inline-flex;align-items:flex-end;gap:2px;width:12px;height:12px;margin-top:4px;flex:none;color:' + TEXT + '}',
-    '.sr-bars i{display:block;width:2.5px;height:100%;background:currentColor;border-radius:1px;transform-origin:bottom;animation:sr-bar 1s ease-in-out infinite}',
-    '.sr-bars i:nth-child(2){animation-delay:-.4s}',
-    '.sr-bars i:nth-child(3){animation-delay:-.7s}',
-    '.sr-bars.sr-paused i{animation-play-state:paused}',
-    '@keyframes sr-bar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}',
+    '.sr-bars i{display:block;width:2.5px;height:100%;background:currentColor;border-radius:1px;transform-origin:bottom;transform:scaleY(.6)}',
     // Continue listening: a row of the last few shows you were in the middle of.
     '.sr-continue{flex:none;padding:0 12px 10px}',
     '.sr-continue[hidden]{display:none}',
@@ -408,9 +404,9 @@
     // menu and no long-press pop-up on pictures (the site's pages are left as they are).
     '.sr-fav-root,.sr-fav-root *,.sr-note,.sr-note *,.sr-ready,.sr-ready *,.sr-appbar,.sr-appbar *,.sr-appbar-side,.sr-appbar-side *,.sr-mini-over,.sr-mini-over *,.sr-tip,.sr-heart,.sr-grab{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}',
     '.sr-fav-root input,.sr-fav-root textarea,.sr-note input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}',
-    '.sr-np-fly{position:absolute;left:0;top:0;z-index:3;object-fit:cover;pointer-events:none;box-shadow:0 18px 40px rgba(0,0,0,.45);will-change:transform,width,height}',
+    '.sr-np-fly{position:absolute;left:0;top:0;z-index:3;object-fit:cover;pointer-events:none;will-change:transform}',
     '.sr-np-ghost{position:absolute;left:0;top:0;z-index:2;pointer-events:none;will-change:transform,opacity}',
-    '.sr-np-bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(50px) saturate(1.2);opacity:.35;pointer-events:none}',
+    '.sr-np-bg{position:absolute;inset:-60px;background-size:cover;background-position:center;opacity:.35;pointer-events:none}',
     '.sr-np-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,26,26,.2) 0%,rgba(26,26,26,.85) 55%,' + BG + ' 100%)}',
     '.sr-np-inner{position:relative;height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 6px) 24px calc(env(safe-area-inset-bottom) + 18px)}',
     '.sr-np-top{display:flex;align-items:center;gap:8px;flex:none}',
@@ -422,7 +418,7 @@
     '.sr-np-icon svg{width:1em;height:1em;display:block}',
     '.sr-np-icon:active{opacity:.6}',
     '.sr-np-art{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px 0}',
-    '.sr-np-cover{width:100%;max-width:min(100%,52vh);aspect-ratio:1;object-fit:cover;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.5);background:' + TRACK + '}',
+    '.sr-np-cover{width:100%;max-width:min(100%,52vh);aspect-ratio:1;object-fit:cover;border-radius:6px;background:' + TRACK + '}',
     '.sr-np-meta{display:flex;align-items:center;gap:12px;flex:none}',
     '.sr-np-text{flex:1;min-width:0}',
     '.sr-np-title{font-size:22px;line-height:28px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
@@ -500,7 +496,7 @@
     '.sr-np-act{-webkit-appearance:none;appearance:none;background:none;border:0;margin:0;padding:6px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;color:' + TEXT + ';font-family:' + FONT + ';font-size:11px;line-height:14px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}',
     '.sr-np-act svg{width:22px;height:22px}',
     '.sr-np-act:active{color:#fff}',
-    '@keyframes sr-pop{0%{opacity:0;transform:translateY(18px) scale(.18,.3);border-radius:60px;filter:blur(8px)}45%{opacity:1;border-radius:30px}100%{opacity:1;transform:none;border-radius:9px;filter:none}}',
+    '@keyframes sr-pop{0%{opacity:0;transform:translateY(18px) scale(.18,.3);border-radius:60px}45%{opacity:1;border-radius:30px}100%{opacity:1;transform:none;border-radius:9px}}',
     '.sr-note.sr-tiles .sr-actions{flex-wrap:nowrap;gap:6px}',
     '.sr-note.sr-tiles .sr-btn{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:4px;padding:9px 4px 7px;border:0;background:rgba(255,255,255,.06);font-size:12px;line-height:15px;white-space:nowrap}',
     '.sr-note.sr-tiles .sr-btn svg{width:18px;height:18px}',
@@ -3687,6 +3683,46 @@
   var startWatch = null;
   var SPIN_LOGO = '<span class="sr-spin-logo" aria-hidden="true"></span>';
   var BARS = '<span class="sr-bars" aria-hidden="true"><i></i><i></i><i></i></span>';
+  // The playing bars are moved from here, about 12 times a second, rather than by a CSS
+  // animation (which doesn't run in Andarium and costs more to draw). Paused bars stay put.
+  var barPhase = [0, 0.4, 0.7];
+  setInterval(function () {
+    if (document.hidden) return;
+    var all = document.getElementsByClassName('sr-bars');
+    if (!all.length) return;
+    var t = Date.now() / 1000;
+    for (var i = 0; i < all.length; i++) {
+      var b = all[i];
+      if (b.classList.contains('sr-paused') || !b.offsetParent) continue;
+      var bars = b.children;
+      for (var j = 0; j < bars.length && j < 3; j++) {
+        var x = (t + barPhase[j]) % 1;
+        var y = 0.3 + 0.7 * (0.5 - 0.5 * Math.cos(x * 2 * Math.PI));
+        bars[j].style.transform = 'scaleY(' + y.toFixed(2) + ')';
+      }
+    }
+  }, 80);
+  // A 12-pixel copy of a cover, which looks blurred when stretched over the big player.
+  // Falls back to no picture (just the dark fade) if the cover can't be read.
+  var softCovers = {};
+  function softCover(src, done) {
+    if (softCovers[src] !== undefined) return done(softCovers[src]);
+    var img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = function () {
+      var url = '';
+      try {
+        var c = document.createElement('canvas');
+        c.width = c.height = 12;
+        c.getContext('2d').drawImage(img, 0, 0, 12, 12);
+        url = c.toDataURL('image/png');
+      } catch (e) {}
+      softCovers[src] = url;
+      done(url);
+    };
+    img.onerror = function () { softCovers[src] = ''; done(''); };
+    img.src = src;
+  }
   function beginStarting(retry) {
     starting = { since: Date.now(), last: Date.now(), retry: retry || null };
     setTimeout(renderPlayButtons, 420);
@@ -4220,7 +4256,7 @@
       renderPlayer();
       setProgress(0);
       clearInterval(fpTimer);
-      fpTimer = setInterval(renderPlayer, 250);
+      fpTimer = setInterval(function () { if (!document.hidden) renderPlayer(); }, 1000);
     }
     setProgress(fpP);
     return true;
@@ -4404,7 +4440,7 @@
     if (cover && fp.cover.getAttribute('src') !== cover) {
       fp.cover.src = cover;
       fp.cover.onerror = function () { if (st.cover && fp.cover.src !== st.cover) fp.cover.src = st.cover; };
-      fp.bg.style.backgroundImage = 'url("' + cover.replace(/"/g, '%22') + '")';
+      softCover(cover, function (url) { fp.bg.style.backgroundImage = url ? 'url("' + url + '")' : 'none'; });
     }
     var hs = songNow();
     revealHeart(fp.heart, !!hs);
@@ -5211,7 +5247,7 @@
     renderPending = true;
     // 60 ms: quick, but after iPhone's check for "did this tap change the page?" (an
     // update inside that check made iPhone hold back taps on timestamps).
-    setTimeout(render, 60);
+    setTimeout(render, 120);
   }
 
   function start() {
